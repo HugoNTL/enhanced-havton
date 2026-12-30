@@ -10,9 +10,23 @@
   <main>
     <header class="paper-header">
       <h1>Toward a Virtual Trial Room: Bridging 2D Try-On and 3D Avatar Generation Through a Prompt-guided Integrated Framework</h1>
+      <p>The Visual Computer, 2026</p>
+      <p><a href="https://doi.org/10.1007/s00371-026-04830-2">[Paper]</a></p>
       <p class="authors">Tsz-Lok NG, Fu-Lai CHUNG</p>
       <p class="affiliation">Department of Data Science and Artificial Intelligence, Hong Kong Polytechnic University</p>
     </header>
+    <section class="abstract">
+      <h2>Abstract</h2>
+      <p>Virtual Trial Room (VTR) has been a subject of interest within the 3D research community for many years, particularly in the virtual reality domain. Three core modules are required for VTR, including virtual try-on (VTON), background and avatar modules. This work puts a major focus on the VTON module, which is a transformative technology widely adopted in e-commerce applications and fashion design. Recent 3D VTON works achieved promising results by using 3DGS human models as input. However, building a 3DGS model is generally costly compared to ordinary image input. To address this limitation, we proposed a preliminary work Prompt-guided Human Avatar Generation with Virtual Try-On Result (HA-VTON) framework, which takes only images as input. However, its 3D reconstruction module suffered from two main limitations, including (i) relying on a single generated back-view image causing a lack of multi-view information and (ii) leveraging SMPL-fitting causing the failure to capture 3D clothing details. Hence, in this work, we further propose an enhanced HA-VTON framework with two key enhancements, including completing the insufficient side-view information and capturing fine 3D clothing details on the human object by leveraging a NeRF-based approach. Given a human image, a garment image and an outpainting prompt, it generates a human avatar with virtual try-on result. The experimental results demonstrate the effectiveness of our proposed framework in generating 3D human avatars when compared to other state-of-the-art methods. Additionally, we introduce a Virtual Trial Room application illustration to demonstrate our enhanced HA-VTON framework's compatibility with other required modules to carry out virtual fitting.</p>
+    </section>
+
+    <section class="model-overview">
+      <h2>Model Overview</h2>
+      <figure>
+        <img src="assets/model-overview.png">
+        <figcaption>Overview of enhanced HA-VTON. The framework consists of four stages, including pre-processing, virtual try-on, outpainting and 3D reconstruction. It first preprocesses the human input image into a segmentation map and a dense pose map by PGN (Gong et al. 2018) and Openpose (Cao et al. 2021) respectively. Using the segmentation map and dense pose map, an agnostic map and mask are obtained by removing the clothing and arms. The agnostic map, mask and dense pose map are then fed to StableVITON (Kim et al. 2024) for virtual try-on. The virtual try-on result will then be outpainted by SDXL (Podell et al. 2024) to generate the full front body result. With the full front body result, it adopts GeneMAN (Wang et al. 2025) to reconstruct the corresponding 3D human textured mesh.</figcaption>
+      </figure>
+    </section>
     <div class="templates">
       <h2>Prompt-generation templates</h2>
       <div class="template-grid">
@@ -343,6 +357,21 @@
 
       
     </div>
+    <section class="bibtex">
+      <h2>BibTeX</h2>
+      <pre><code>@article{10.1007/s00371-026-04830-2,
+        author = {Ng, Tsz-Lok and Chung, Fu-Lai},
+        title = {Toward a virtual trial room: bridging 2D try-on and 3D avatar generation through a prompt-guided integrated framework},
+        journal = {The Visual Computer},
+        year = {2026},
+        month = {11},
+        volume = {42},
+        number = {15},
+        pages = {623},
+        doi = {10.1007/s00371-026-04830-2},
+        issn = {1432-2315},
+      }</code></pre>
+    </section>
   </main>
 </body>
 </html>
